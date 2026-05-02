@@ -20,6 +20,7 @@ from app.core.audit import log_audit, AuditAction
 from app.models.payout import Payout
 from app.models.developer import Developer
 from app.schemas.payout import PayoutRequest, PayoutOut
+from app.services.payout_service import process_payout_task
 from pydantic import BaseModel
 
 router = APIRouter()
@@ -109,6 +110,10 @@ async def request_payout(
         severity="critical"  # all payout events are critical
     )
     await db.commit()
+
+    # Dispatch the actual payout execution via Celery
+    # This triggers the real money movement (Stripe/Wise/Payoneer/USDT)
+    process_payout_task.delay(str(payout.id))
 
     return {
         "status": "payout_queued",

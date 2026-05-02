@@ -202,6 +202,18 @@ async def verify_and_enable_mfa(
     return {"status": "MFA enabled successfully"}
 
 
+@router.get("/me")
+async def get_me(dev: Developer = Depends(get_current_developer), db: AsyncSession = Depends(get_db)):
+    """Get current developer profile."""
+    # Re-fetch to get latest wallet balance
+    dev_obj = await db.get(Developer, dev.id)
+    return dev_obj
+
+@router.post("/logout")
+async def logout():
+    return {"message": "Successfully logged out"}
+
+
 @router.post("/mfa/validate")
 async def validate_mfa_code(
     data: MFAVerifyRequest,

@@ -8,3 +8,5 @@ from .marketplace import MarketplaceProduct, MarketplaceOrder, MarketplaceLicens
 from .api_key import APIKey
 from .audit_log import AuditLog
 from .agent_budget import AgentBudget
+from .offer import Offer
+from .click import Click

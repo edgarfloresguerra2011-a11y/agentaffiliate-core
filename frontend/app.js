@@ -201,45 +201,121 @@ function showNotification(message, type = 'info') {
   }, 4000);
 }
 
-// ─── Animated Counter ───
+// ─── Dashboard Data Loading ───
+async function loadDashboardData() {
+  try {
+    // 1. Fetch Agents
+    const agents = await apiCall('/agents');
+    const agentCount = agents.length;
+    animateCounter('stat-agents', agentCount);
+    
+    // 2. Fetch Developer Stats (Balance)
+    const dev = await apiCall('/auth/me');
+    const balanceNum = parseFloat(dev.wallet_balance_cents / 100);
+    animateCounter('stat-revenue', balanceNum, '$');
+
+    // 3. Populate Tables
+    populateAgentsTable(agents);
+    const conversions = await apiCall('/conversions');
+    populateConversionsTable(conversions);
+    const logs = await apiCall('/audit');
+    populateActivityFeed(logs);
+
+    renderRevenueChart();
+  } catch (e) {
+    console.error("Failed to load dashboard data", e);
+  }
+}
+
 function animateCounter(elementId, targetValue, prefix = '', suffix = '') {
   const element = document.getElementById(elementId);
   if (!element) return;
-
   const duration = 1500;
   const startTime = Date.now();
   const startValue = 0;
-
-  // Extract numeric value
   const numericTarget = parseFloat(targetValue.toString().replace(/[^0-9.]/g, ''));
-
   function update() {
     const elapsed = Date.now() - startTime;
     const progress = Math.min(elapsed / duration, 1);
-    // Ease out cubic
     const eased = 1 - Math.pow(1 - progress, 3);
-    const current = Math.round(startValue + (numericTarget - startValue) * eased);
-
-    element.textContent = prefix + current.toLocaleString() + suffix;
-
-    if (progress < 1) {
-      requestAnimationFrame(update);
-    } else {
-      element.textContent = prefix + targetValue;
-    }
+    const current = startValue + (numericTarget - startValue) * eased;
+    element.textContent = prefix + (current.toLocaleString(undefined, {minimumFractionDigits: (targetValue % 1 === 0 ? 0 : 2), maximumFractionDigits: 2})) + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+    else element.textContent = prefix + targetValue.toLocaleString() + suffix;
   }
-
   requestAnimationFrame(update);
+}
+
+function populateAgentsTable(agents) {
+  const tbody = document.querySelector('#page-agents .data-table tbody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  agents.forEach(agent => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong>${agent.name}</strong></td>
+      <td>${agent.agent_type}</td>
+      <td><span class="badge ${agent.status.toLowerCase()}">● ${agent.status}</span></td>
+      <td>${agent.quality_score.toFixed(2)}</td>
+      <td>${agent.total_conversions}</td>
+      <td>$${agent.daily_budget || '0'}</td>
+      <td><button class="btn btn-secondary" style="font-size:12px;padding:5px 12px">Manage</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function populateConversionsTable(conversions) {
+  const tbody = document.querySelector('#page-conversions .data-table tbody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  conversions.forEach(conv => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><code style="font-size:12px">${conv.id.substring(0, 8)}</code></td>
+      <td>Agent</td> <!-- Needs expansion -->
+      <td>Campaign</td> <!-- Needs expansion -->
+      <td>$${(conv.amount_cents / 100).toFixed(2)}</td>
+      <td>$${(conv.payout_amount_cents / 100).toFixed(2)}</td>
+      <td><span class="badge ${conv.status.toLowerCase()}">${conv.status}</span></td>
+      <td>${new Date(conv.conversion_timestamp).toLocaleDateString()}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function populateActivityFeed(logs) {
+  const feed = document.getElementById('activity-feed');
+  if (!feed) return;
+  feed.innerHTML = '';
+  logs.slice(0, 5).forEach(log => {
+    const item = document.createElement('div');
+    item.className = 'activity-item';
+    const dotColor = log.severity === 'critical' ? 'red' : (log.severity === 'warning' ? 'amber' : 'green');
+    item.innerHTML = `
+      <div class="activity-dot ${dotColor}"></div>
+      <div>
+        <div class="activity-text"><strong>${log.action.replace('_', ' ')}</strong> — ${JSON.stringify(log.details)}</div>
+        <div class="activity-time">${new Date(log.timestamp).toLocaleTimeString()}</div>
+      </div>
+    `;
+    feed.appendChild(item);
+  });
 }
 
 // ─── Initialize ───
 document.addEventListener('DOMContentLoaded', () => {
-  renderRevenueChart();
+  if (!authToken && !window.location.pathname.includes('login')) {
+    // showNotification('Please login to continue', 'warning');
+    // window.location.href = '/login.html'; 
+  }
+  
+  loadDashboardData();
 
-  // Animate stat counters
+  // Animate stat counters (will be updated by loadDashboardData)
   setTimeout(() => {
-    animateCounter('stat-agents', '3');
-    animateCounter('stat-revenue', '2,847', '$');
+    // animateCounter('stat-agents', '3');
+    // animateCounter('stat-revenue', '2,847', '$');
     animateCounter('stat-clicks', '14.2K');
     animateCounter('stat-cvr', '4.2%');
   }, 200);
