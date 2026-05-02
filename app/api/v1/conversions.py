@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.conversion import Conversion
 from app.models.link import AffiliateLink
+from app.models.agent import Agent
 from app.services.tracking import process_conversion
 from app.core.database import get_db
 from app.core.webhook_security import verify_webhook_signature
