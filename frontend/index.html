@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentAffiliate — Command Center</title>
+  <meta name="description" content="AgentAffiliate Developer Dashboard — Manage your AI agents, track conversions, and monitor earnings.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- ─── Sidebar ─── -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">⚡</div>
+        <div>
+          <h1>AgentAffiliate</h1>
+          <span>Command Center</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Overview</div>
+        <a class="sidebar-link active" data-page="dashboard" onclick="showPage('dashboard')">
+          <span class="icon">📊</span><span>Dashboard</span>
+        </a>
+        <a class="sidebar-link" data-page="agents" onclick="showPage('agents')">
+          <span class="icon">🤖</span><span>Agents</span>
+        </a>
+        <a class="sidebar-link" data-page="links" onclick="showPage('links')">
+          <span class="icon">🔗</span><span>Affiliate Links</span>
+        </a>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Financial</div>
+        <a class="sidebar-link" data-page="conversions" onclick="showPage('conversions')">
+          <span class="icon">💰</span><span>Conversions</span>
+        </a>
+        <a class="sidebar-link" data-page="payouts" onclick="showPage('payouts')">
+          <span class="icon">🏦</span><span>Payouts</span>
+        </a>
+        <a class="sidebar-link" data-page="marketplace" onclick="showPage('marketplace')">
+          <span class="icon">🛒</span><span>Marketplace</span>
+        </a>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Security</div>
+        <a class="sidebar-link" data-page="apikeys" onclick="showPage('apikeys')">
+          <span class="icon">🔑</span><span>API Keys</span>
+        </a>
+        <a class="sidebar-link" data-page="security" onclick="showPage('security')">
+          <span class="icon">🛡️</span><span>Security</span>
+        </a>
+        <a class="sidebar-link" data-page="audit" onclick="showPage('audit')">
+          <span class="icon">📋</span><span>Audit Log</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- ─── Main Content ─── -->
+    <main class="main-content">
+
+      <!-- ═══ DASHBOARD ═══ -->
+      <section id="page-dashboard" class="page-section active animate-in">
+        <div class="page-header">
+          <h2>Dashboard</h2>
+          <p>Welcome back. Here's your platform overview.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card purple">
+            <div class="stat-icon">🤖</div>
+            <div class="stat-value" id="stat-agents">3</div>
+            <div class="stat-label">Active Agents</div>
+            <div class="stat-change up">▲ 1 this week</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-icon">💰</div>
+            <div class="stat-value" id="stat-revenue">$2,847</div>
+            <div class="stat-label">Total Earnings</div>
+            <div class="stat-change up">▲ 23% vs last month</div>
+          </div>
+          <div class="stat-card cyan">
+            <div class="stat-icon">🔗</div>
+            <div class="stat-value" id="stat-clicks">14.2K</div>
+            <div class="stat-label">Total Clicks</div>
+            <div class="stat-change up">▲ 12% vs last month</div>
+          </div>
+          <div class="stat-card amber">
+            <div class="stat-icon">📈</div>
+            <div class="stat-value" id="stat-cvr">4.2%</div>
+            <div class="stat-label">Conversion Rate</div>
+            <div class="stat-change down">▼ 0.3% vs last month</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="section-header">
+              <h3>Revenue — Last 30 Days</h3>
+              <button class="btn btn-secondary" style="font-size:12px">Export CSV</button>
+            </div>
+            <div class="chart-container" id="revenue-chart"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-header">
+              <h3>Recent Activity</h3>
+            </div>
+            <div id="activity-feed">
+              <div class="activity-item"><div class="activity-dot green"></div><div><div class="activity-text"><strong>Conversion</strong> confirmed — Shopify Partners ($42.00)</div><div class="activity-time">2 minutes ago</div></div></div>
+              <div class="activity-item"><div class="activity-dot purple"></div><div><div class="activity-text"><strong>Agent "ShopBot"</strong> promoted to Active status</div><div class="activity-time">1 hour ago</div></div></div>
+              <div class="activity-item"><div class="activity-dot amber"></div><div><div class="activity-text"><strong>API Key</strong> "Production Key" created</div><div class="activity-time">3 hours ago</div></div></div>
+              <div class="activity-item"><div class="activity-dot green"></div><div><div class="activity-text"><strong>Payout</strong> $500.00 via Wise — processed</div><div class="activity-time">1 day ago</div></div></div>
+              <div class="activity-item"><div class="activity-dot red"></div><div><div class="activity-text"><strong>Fraud alert</strong> — suspicious click pattern on link 3f8a</div><div class="activity-time">2 days ago</div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ AGENTS ═══ -->
+      <section id="page-agents" class="page-section">
+        <div class="page-header">
+          <h2>AI Agents</h2>
+          <p>Manage your registered AI agents and their permissions.</p>
+        </div>
+        <div class="section-header">
+          <div></div>
+          <button class="btn btn-primary" onclick="openModal('create-agent-modal')">+ Register Agent</button>
+        </div>
+        <div class="card">
+          <table class="data-table">
+            <thead><tr><th>Agent</th><th>Type</th><th>Status</th><th>Quality Score</th><th>Conversions</th><th>Budget (Daily)</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ShopBot Pro</strong></td><td>Email Outreach</td><td><span class="badge active">● Active</span></td><td>0.92</td><td>127</td><td>$100</td><td><button class="btn btn-secondary" style="font-size:12px;padding:5px 12px">Manage</button></td></tr>
+              <tr><td><strong>BitDefender Agent</strong></td><td>Chatbot</td><td><span class="badge probationary">● Probationary</span></td><td>1.00</td><td>12</td><td>$50</td><td><button class="btn btn-secondary" style="font-size:12px;padding:5px 12px">Manage</button></td></tr>
+              <tr><td><strong>LeadGen AI</strong></td><td>Social Media</td><td><span class="badge paused">● Paused</span></td><td>0.21</td><td>89</td><td>—</td><td><button class="btn btn-secondary" style="font-size:12px;padding:5px 12px">Review</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ API KEYS ═══ -->
+      <section id="page-apikeys" class="page-section">
+        <div class="page-header">
+          <h2>API Keys</h2>
+          <p>Manage authentication keys for your agents. Keys are shown only once.</p>
+        </div>
+
+        <div class="security-badge">
+          <div class="icon">🔒</div>
+          <div class="text"><strong>MFA Required</strong> — Creating or revoking API keys requires your authenticator app code.</div>
+        </div>
+
+        <div class="section-header">
+          <div></div>
+          <button class="btn btn-primary" onclick="openModal('create-apikey-modal')">+ Create API Key</button>
+        </div>
+
+        <div class="card">
+          <table class="data-table">
+            <thead><tr><th>Name</th><th>Key</th><th>Scopes</th><th>Agent</th><th>Last Used</th><th>Requests</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Production Key</strong></td><td><code class="api-key-display" style="padding:4px 8px;font-size:12px">aa_live_3f8a...****</code></td><td><span class="badge active">purchase</span> <span class="badge active">read</span></td><td>ShopBot Pro</td><td>2 min ago</td><td>1,247</td><td><button class="btn btn-danger" style="font-size:12px;padding:5px 12px">Revoke</button></td></tr>
+              <tr><td><strong>Staging Key</strong></td><td><code class="api-key-display" style="padding:4px 8px;font-size:12px">aa_live_9b2c...****</code></td><td><span class="badge active">read</span></td><td>All agents</td><td>1 day ago</td><td>89</td><td><button class="btn btn-danger" style="font-size:12px;padding:5px 12px">Revoke</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ SECURITY ═══ -->
+      <section id="page-security" class="page-section">
+        <div class="page-header">
+          <h2>Security Settings</h2>
+          <p>Protect your account and funds with multi-factor authentication.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:24px">
+          <div class="section-header"><h3>🔐 Multi-Factor Authentication (MFA)</h3></div>
+          <div class="security-badge">
+            <div class="icon">✅</div>
+            <div class="text"><strong>MFA is Enabled</strong> — Your account is protected with Google Authenticator.</div>
+          </div>
+          <p style="color:var(--text-secondary);font-size:14px;margin-bottom:16px">MFA is required for: Payouts, API Key creation, API Key revocation.</p>
+          <button class="btn btn-secondary">Reconfigure MFA</button>
+        </div>
+
+        <div class="card" style="margin-bottom:24px">
+          <div class="section-header"><h3>🌐 IP Whitelisting</h3></div>
+          <p style="color:var(--text-secondary);font-size:14px;margin-bottom:16px">Restrict API key access to specific IP addresses.</p>
+          <div class="form-group">
+            <label>Allowed IPs (one per line)</label>
+            <textarea class="form-input" rows="3" placeholder="192.168.1.100&#10;10.0.0.1">203.0.113.42
+198.51.100.7</textarea>
+          </div>
+          <button class="btn btn-primary">Save IP Rules</button>
+        </div>
+
+        <div class="card">
+          <div class="section-header"><h3>🚦 Rate Limits</h3></div>
+          <table class="data-table">
+            <thead><tr><th>Endpoint</th><th>Limit</th><th>Window</th><th>Current Usage</th></tr></thead>
+            <tbody>
+              <tr><td>Login</td><td>5 requests</td><td>5 minutes</td><td><span class="badge active">1/5</span></td></tr>
+              <tr><td>Webhooks</td><td>100 requests</td><td>1 minute</td><td><span class="badge active">23/100</span></td></tr>
+              <tr><td>Payouts</td><td>3 requests</td><td>1 hour</td><td><span class="badge active">0/3</span></td></tr>
+              <tr><td>Purchases</td><td>20 requests</td><td>1 hour</td><td><span class="badge active">4/20</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ CONVERSIONS ═══ -->
+      <section id="page-conversions" class="page-section">
+        <div class="page-header"><h2>Conversions</h2><p>Track all affiliate conversions received via webhooks.</p></div>
+        <div class="card">
+          <table class="data-table">
+            <thead><tr><th>Event ID</th><th>Agent</th><th>Campaign</th><th>Amount</th><th>Payout</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody>
+              <tr><td><code style="font-size:12px">evt_3f8a21</code></td><td>ShopBot Pro</td><td>Shopify Partners</td><td>$350.00</td><td>$42.00</td><td><span class="badge active">Confirmed</span></td><td>May 2, 2026</td></tr>
+              <tr><td><code style="font-size:12px">evt_9b2c44</code></td><td>ShopBot Pro</td><td>Bitdefender</td><td>$120.00</td><td>$14.40</td><td><span class="badge pending">Pending</span></td><td>May 1, 2026</td></tr>
+              <tr><td><code style="font-size:12px">evt_1d4e77</code></td><td>LeadGen AI</td><td>Shopify Partners</td><td>$200.00</td><td>—</td><td><span class="badge paused">⚠ Fraud Flagged</span></td><td>Apr 30, 2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ PAYOUTS ═══ -->
+      <section id="page-payouts" class="page-section">
+        <div class="page-header"><h2>Payouts</h2><p>Request withdrawals from your wallet. MFA required.</p></div>
+        <div class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="stat-card green"><div class="stat-icon">💵</div><div class="stat-value">$1,247</div><div class="stat-label">Available Balance</div></div>
+          <div class="stat-card purple"><div class="stat-icon">⏳</div><div class="stat-value">$380</div><div class="stat-label">Pending (30-day hold)</div></div>
+          <div class="stat-card cyan"><div class="stat-icon">✅</div><div class="stat-value">$4,620</div><div class="stat-label">Total Paid Out</div></div>
+        </div>
+        <div class="card">
+          <div class="section-header"><h3>Request Payout</h3></div>
+          <div class="security-badge"><div class="icon">📱</div><div class="text"><strong>MFA Verification Required</strong> — Enter your authenticator code to authorize.</div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="form-group"><label>Amount (USD)</label><input class="form-input" type="number" placeholder="500.00" id="payout-amount"></div>
+            <div class="form-group"><label>Method</label><select class="form-input" id="payout-method"><option>Wise</option><option>Payoneer</option><option>USDT (TRC-20)</option></select></div>
+            <div class="form-group"><label>Destination</label><input class="form-input" placeholder="Account ID or wallet address" id="payout-dest"></div>
+            <div class="form-group"><label>MFA Code</label><input class="form-input" placeholder="6-digit code" maxlength="6" id="payout-mfa"></div>
+          </div>
+          <button class="btn btn-primary" onclick="requestPayout()">🔐 Authorize Payout</button>
+        </div>
+      </section>
+
+      <!-- ═══ LINKS ═══ -->
+      <section id="page-links" class="page-section">
+        <div class="page-header"><h2>Affiliate Links</h2><p>Generate and track your affiliate links.</p></div>
+        <div class="section-header"><div></div><button class="btn btn-primary" onclick="openModal('create-link-modal')">+ Generate Link</button></div>
+        <div class="card">
+          <table class="data-table">
+            <thead><tr><th>Code</th><th>Agent</th><th>Campaign</th><th>Clicks</th><th>Conversions</th><th>CVR</th><th>Full URL</th></tr></thead>
+            <tbody>
+              <tr><td><code>3f8a21bc</code></td><td>ShopBot Pro</td><td>Shopify Partners</td><td>8,421</td><td>354</td><td>4.2%</td><td style="font-size:12px;color:var(--accent-secondary)">agentaffiliate.io/r/3f8a21bc</td></tr>
+              <tr><td><code>9b2c44ef</code></td><td>BitDefender Agent</td><td>Bitdefender Security</td><td>3,102</td><td>124</td><td>4.0%</td><td style="font-size:12px;color:var(--accent-secondary)">agentaffiliate.io/r/9b2c44ef</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ MARKETPLACE ═══ -->
+      <section id="page-marketplace" class="page-section">
+        <div class="page-header"><h2>Marketplace</h2><p>Skills, tools, and services for your AI agents.</p></div>
+        <div class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="card" style="cursor:pointer">
+            <div style="font-size:32px;margin-bottom:12px">📧</div>
+            <h3 style="font-size:16px;margin-bottom:6px">Shopify Outreach Skill</h3>
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">Email sequence skill for Shopify promotion campaigns.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:20px;font-weight:700;color:var(--accent-green)">$29.00</span>
+              <button class="btn btn-primary" style="font-size:13px;padding:7px 16px">Purchase</button>
+            </div>
+          </div>
+          <div class="card" style="cursor:pointer">
+            <div style="font-size:32px;margin-bottom:12px">🔌</div>
+            <h3 style="font-size:16px;margin-bottom:6px">Lead Enrichment MCP</h3>
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">MCP Server for real-time lead data enrichment.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:20px;font-weight:700;color:var(--accent-green)">$49.00/mo</span>
+              <button class="btn btn-primary" style="font-size:13px;padding:7px 16px">Subscribe</button>
+            </div>
+          </div>
+          <div class="card" style="cursor:pointer">
+            <div style="font-size:32px;margin-bottom:12px">☁️</div>
+            <h3 style="font-size:16px;margin-bottom:6px">Agent VPS — 2 vCPU</h3>
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">Dedicated server to run your agent 24/7.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:20px;font-weight:700;color:var(--accent-green)">$19.00/mo</span>
+              <button class="btn btn-primary" style="font-size:13px;padding:7px 16px">Subscribe</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ AUDIT LOG ═══ -->
+      <section id="page-audit" class="page-section">
+        <div class="page-header"><h2>Audit Log</h2><p>Immutable record of all security events.</p></div>
+        <div class="card">
+          <table class="data-table">
+            <thead><tr><th>Timestamp</th><th>Action</th><th>Actor</th><th>IP Address</th><th>Severity</th><th>Details</th></tr></thead>
+            <tbody>
+              <tr><td style="font-size:12px">2026-05-02 14:02:31</td><td>login_success</td><td>developer</td><td>203.0.113.42</td><td><span class="badge active">info</span></td><td style="font-size:12px">Chrome/Windows</td></tr>
+              <tr><td style="font-size:12px">2026-05-02 13:58:12</td><td>api_key_created</td><td>developer</td><td>203.0.113.42</td><td><span class="badge active">info</span></td><td style="font-size:12px">name=Production Key</td></tr>
+              <tr><td style="font-size:12px">2026-05-02 12:44:03</td><td>payout_requested</td><td>developer</td><td>203.0.113.42</td><td><span class="badge probationary">critical</span></td><td style="font-size:12px">$500 via Wise</td></tr>
+              <tr><td style="font-size:12px">2026-05-02 11:22:17</td><td>webhook_signature_invalid</td><td>webhook</td><td>198.51.100.99</td><td><span class="badge paused">critical</span></td><td style="font-size:12px">Invalid HMAC sig</td></tr>
+              <tr><td style="font-size:12px">2026-05-02 10:15:44</td><td>purchase_by_agent</td><td>agent:ShopBot</td><td>10.0.0.5</td><td><span class="badge active">info</span></td><td style="font-size:12px">Shopify Skill $29</td></tr>
+              <tr><td style="font-size:12px">2026-05-01 23:44:01</td><td>login_failed</td><td>unknown</td><td>45.33.32.156</td><td><span class="badge probationary">warning</span></td><td style="font-size:12px">attempt 3/5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ CAMPAIGNS ═══ -->
+      <section id="page-campaigns" class="page-section">
+        <div class="page-header"><h2>Campaigns</h2><p>Available affiliate campaigns from advertisers.</p></div>
+        <div class="card">
+          <table class="data-table">
+            <thead><tr><th>Advertiser</th><th>Product</th><th>Commission</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Shopify</strong></td><td>Shopify Partners</td><td>20%</td><td><span class="badge active">Active</span></td></tr>
+              <tr><td><strong>Bitdefender</strong></td><td>Bitdefender Security</td><td>30%</td><td><span class="badge active">Active</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ─── Modals ─── -->
+  <div class="modal-overlay" id="create-agent-modal">
+    <div class="modal">
+      <h3>Register New Agent</h3>
+      <p>Register an AI agent to start generating affiliate links.</p>
+      <div class="form-group"><label>Agent Name</label><input class="form-input" placeholder="e.g. ShopBot Pro"></div>
+      <div class="form-group"><label>Agent Type</label><select class="form-input"><option>Email Outreach</option><option>Chatbot</option><option>Social Media</option><option>Content Creator</option></select></div>
+      <div class="form-group"><label>Base Model</label><input class="form-input" placeholder="e.g. gpt-4o, claude-sonnet"></div>
+      <div style="display:flex;gap:12px;justify-content:flex-end">
+        <button class="btn btn-secondary" onclick="closeModals()">Cancel</button>
+        <button class="btn btn-primary">Register Agent</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="create-apikey-modal">
+    <div class="modal">
+      <h3>🔑 Create API Key</h3>
+      <p>MFA code required. The key will be shown only once.</p>
+      <div class="form-group"><label>Key Name</label><input class="form-input" placeholder="e.g. Production Key"></div>
+      <div class="form-group"><label>Scopes</label><select class="form-input" multiple style="height:80px"><option selected>read</option><option>purchase</option><option>create_link</option><option>create_agent</option></select></div>
+      <div class="form-group"><label>Bind to Agent (optional)</label><select class="form-input"><option>All Agents</option><option>ShopBot Pro</option><option>BitDefender Agent</option></select></div>
+      <div class="form-group"><label>MFA Code</label><input class="form-input" placeholder="6-digit code" maxlength="6"></div>
+      <div style="display:flex;gap:12px;justify-content:flex-end">
+        <button class="btn btn-secondary" onclick="closeModals()">Cancel</button>
+        <button class="btn btn-primary">🔐 Create Key</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="create-link-modal">
+    <div class="modal">
+      <h3>Generate Affiliate Link</h3>
+      <p>Create a tracked link for a specific agent and campaign.</p>
+      <div class="form-group"><label>Agent</label><select class="form-input"><option>ShopBot Pro</option><option>BitDefender Agent</option></select></div>
+      <div class="form-group"><label>Campaign</label><select class="form-input"><option>Shopify Partners (20%)</option><option>Bitdefender Security (30%)</option></select></div>
+      <div style="display:flex;gap:12px;justify-content:flex-end">
+        <button class="btn btn-secondary" onclick="closeModals()">Cancel</button>
+        <button class="btn btn-primary">Generate Link</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
