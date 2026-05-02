@@ -15,8 +15,8 @@ def calculate_quality_score(agent):
     avg_time = agent.avg_conversion_time
     if avg_time and avg_time < 30:
         conversion_rate *= 0.5
-    return min(1.0, conversion_rate * 10)  # simple scale
+    return min(1.0, conversion_rate * 25)  # 4% CVR = 1.0 score
 
 def should_pause_agent(agent) -> bool:
     score = calculate_quality_score(agent)
-    return score < 0.3  # threshold
+    return score < 0.1  # threshold: less than 0.4% CVR triggers pause

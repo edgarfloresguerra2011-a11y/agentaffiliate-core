@@ -61,3 +61,17 @@ async def receive_conversion(request: Request, background_tasks: BackgroundTasks
     await db.commit()
     background_tasks.add_task(process_conversion, conv.id)
     return {"status": "received", "conversion_id": str(conv.id)}
+
+@router.get("/")
+async def list_conversions(
+    db: AsyncSession = Depends(get_db),
+    dev = Depends(get_current_developer)
+):
+    """List conversions for the current developer's agents."""
+    result = await db.execute(
+        select(Conversion)
+        .join(Agent, Conversion.agent_id == Agent.id)
+        .where(Agent.developer_id == dev.id)
+        .order_by(Conversion.conversion_timestamp.desc())
+    )
+    return result.scalars().all()
